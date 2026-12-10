@@ -1,0 +1,79 @@
+"ConnectionStrings": {
+    "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=UserManagement;Trusted_Connection=True;TrustServerCertificate=True",
+    "AppDbContext": "Server=(localdb)\\mssqllocaldb;Database=AppDbContext;Trusted_Connection=True;MultipleActiveResultSets=true"
+  },
+ 
+dotnet add package Microsoft.EntityFrameworkCore.SqlServer
+dotnet add package Microsoft.EntityFrameworkCore.Design
+dotnet add package Microsoft.EntityFrameworkCore.Tools
+ 
+// Add services to the container.
+builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<AppDbContext>(options =>
+     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+
+
+----------------------------------------------------
+
+
+dotnet add package Microsoft.EntityFrameworkCore --version 9.0.0
+dotnet add package Microsoft.EntityFrameworkCore.Design --version 9.0.0
+dotnet add package Pomelo.EntityFrameworkCore.MySql --version 9.0.0
+dotnet tool install --global dotnet-ef --version 9.0.0
+dotnet add package MySqlConnector --version 2.6.1
+
+
+"ConnectionStrings": {
+    "DefaultConnection": "Server=localhost;Port=3306;Database=CompanyDb;User=root;Password=YOUR_MYSQL_PASSWORD;"
+  },
+
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseMySql(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        ServerVersion.AutoDetect(
+            builder.Configuration.GetConnectionString("DefaultConnection")
+        )
+    )
+);
+
+
+
+-------------------------------------------------------
+
+
+dotnet ef migrations add InitialCreate
+dotnet ef database update
+
+
+
+dotnet ef migrations remove
+dotnet ef migrations list
+dotnet ef database drop
+
+
+-------------------------------------------------------
+
+dotnet add package AutoMapper --version 13.0.1
+builder.Services.AddAutoMapper(typeof(MappingProfile));
+var userDto = _mapper.Map<UserReadDTO>(user);
+
+
+-------------------------------------------------------
+builder.Services.AddDistributedMemoryCache();
+
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(1);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+app.UseSession();
+
+
+ // Store the user's email in the session
+ HttpContext.Session.SetString("email", user.Email);
+ 
+
+var user = context.HttpContext.Session.GetString("email");
