@@ -1,0 +1,48 @@
+<h1>Create a New Student</h1>
+
+<form method="post" asp-controller="Student" asp-action="Create">
+    Student Name:
+    <br/>
+    <input type="text" placeholder="Enter the name" name="StudentName" value="@Model?.StudentName"/>
+    <span class="text-bg-warning" >@Html.ValidationMessage("StudentName")</span>
+    
+    <br/>
+    
+    Email:
+    <br/>
+    <input type="text" placeholder="Enter email" name="Email" value="@Model?.Email"/>
+    <span class="text-bg-warning">@Html.ValidationMessage("Email")</span>
+    
+    <br/>
+    
+    
+    Department:
+    <br/>
+    <input type="text" placeholder="Enter department" name="Department" value="@Model?.Department"/>
+    <span class="text-bg-warning" >@Html.ValidationMessage("Department")</span>
+    
+    <br/>
+    
+    CGPA:
+    <br/>
+    <input type="text" placeholder="Enter CGPA" name="CGPA" value="@Model?.CGPA"/>
+    <span class="text-bg-warning" >@Html.ValidationMessage("CGPA")</span>
+    
+    <br/>
+    
+    Credit Completed:
+    <br/>
+    <input type="number" placeholder="Enter credits" name="CreditCompleted" value="@Model?.CreditCompleted"/>
+    <span class="text-bg-warning">@Html.ValidationMessage("CreditCompleted")</span>
+    
+    <br/>
+    
+    Admission Date:
+    <br/>
+    <input type="datetime" placeholder="Enter admission date" name="AdmissionDate" value="@Model?.AdmissionDate"/>
+    <span class="text-bg-warning" >@Html.ValidationMessage("AdmissionDate")</span>
+    
+    <br/>
+    <br/>
+    <button class="btn btn-primary" type="submit">Submit</button>
+</form>

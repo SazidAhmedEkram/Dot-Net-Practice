@@ -1,0 +1,37 @@
+@model StudentManagement.Models.Student[]
+
+@{
+}
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <title>Student Dashboard</title>
+</head>
+<body>
+<div>
+    <h1>Student Dashboard</h1>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+        </tr>
+        </thead>
+        
+        <tbody>
+        @foreach (var student in Model ?? Array.Empty<Student>())
+        {
+            <tr>
+                <td>@student.id</td>
+                <td>@student.name</td>
+                <td>@student.dept</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

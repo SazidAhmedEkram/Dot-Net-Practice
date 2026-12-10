@@ -1,0 +1,25 @@
+<h3>Deleting Students</h3>
+
+<table>
+    <tr>
+        <td>Student Name: @Model.name </td>
+    </tr>
+    <tr>
+        <td>Department: @Model.department</td>
+    </tr>
+    <tr>
+        <td>Program: @Model.program</td>
+    </tr>
+    <tr>
+        <td>Credit Completed: @Model.credit_completed</td>
+    </tr>
+</table>
+
+<br/>
+
+
+<form method="post" action="/student/remove/@Model.id">
+    Are you sure to remove this user?
+    <button class="btn btn-danger">Yes, Confirm</button>
+    <a href="/student" class="btn btn-success">No, Back</a>
+</form>

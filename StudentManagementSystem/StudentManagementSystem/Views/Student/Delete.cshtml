@@ -1,0 +1,13 @@
+<h1>@Model.StudentName</h1>
+<h5>Email: @Model.Email</h5>
+<h5>Department: @Model.Department</h5>
+<h5>CGPA: @Model.CGPA</h5>
+<h5>Completed Credits: @Model.CreditCompleted</h5>
+<h5>Admission Date: @Model.AdmissionDate</h5>
+
+
+<h3>Are you sure to delete? </h3>
+<form asp-controller="Student" asp-action="Delete" asp-route-id="@Model.StudentId" method="post">
+    <button class="btn btn-danger">Yes</button>
+    <a class="btn btn-primary" asp-controller="Student" asp-action="Index">Back</a>
+</form>

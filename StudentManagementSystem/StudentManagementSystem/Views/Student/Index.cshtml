@@ -1,0 +1,41 @@
+
+<h1>Welcome To the Student Portal</h1>
+
+<a class="btn btn-primary" asp-controller="Student" asp-action="Create">Create</a>
+<br></br>
+
+<table class="table table-striped table-responsive-xxl">
+    <thead class="table-dark">
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>CGPA</th>
+        <th>Completed Credits</th>
+        <th>Admission Date</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var student in Model)
+    {
+        <tr>
+            <th>@student.StudentId</th>
+            <th>@student.StudentName</th>
+            <th>@student.Email</th>
+            <th>@student.Department</th>
+            <th>@student.CGPA</th>
+            <th>@student.CreditCompleted</th>
+            <th>@student.AdmissionDate</th>
+            <th>
+                <a asp-controller="Student" asp-action="Details" asp-route-id="@student.StudentId" class="btn btn-success">Details</a>
+                <a asp-controller="Student" asp-action="Edit" asp-route-id="@student.StudentId" class="btn btn-warning">Edit</a>
+                <a asp-controller="Student" asp-action="Delete" asp-route-id="@student.StudentId" class="btn btn-danger">Delete</a>
+
+            </th>
+            
+        </tr>
+    }
+    </tbody>
+</table>

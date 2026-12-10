@@ -1,0 +1,52 @@
+@model UniversityStudentManagement.Models.Student;
+
+<div>
+    <h1>Create Student</h1>
+    <form method="post" action="/student/create">
+        <table>
+            <tr>
+                <td>Student Name</td>
+                <td>
+                    <input type="text" name="name" value="@Model?.name"/>
+                </td>
+                <td><span class="text-danger">@Html.ValidationMessage("name")</span></td>
+            </tr>
+            
+            
+            <tr>
+                <td>Department Name</td>
+                <td>
+                    <input type="text" name="department" value="@Model?.department"/>
+                </td>
+                <td>
+                    <span  asp-validation-for="department" class="text-danger"></span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td>Program</td>
+                <td>
+                    <input type="text" name="program" value="@Model?.program"></input>
+                </td>
+                <td>
+                    <span  class="text-danger">@Html.ValidationMessage("Program")</span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td>Completed Credits</td>
+                <td>
+                    <input type="number" name="credit_completed" value="@Model?.credit_completed"/>
+                </td>
+                <td>
+                    <span class="text-danger">@Html.ValidationMessage("credit_completed")</span>
+                </td>
+            </tr>
+            
+            <tr>
+                <td></td>
+                <button class="btn btn-primary" type="submit">Create</button>
+            </tr>
+        </table>
+    </form>
+</div>

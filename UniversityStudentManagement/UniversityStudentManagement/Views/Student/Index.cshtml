@@ -1,0 +1,42 @@
+@{
+    Layout = "_Layout";
+}
+
+<h1>Welcome to the Student Portal</h1>
+
+<a href="/student/create" class="btn btn-primary">Add New Student</a>
+
+<br>
+    
+</br>
+
+<table class="table table-striped">
+    <thead>
+    <tr class="table table-dark">
+        <th>Id</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Program</th>
+        <th>Completed Credits</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.id</td>
+                <td>@student.name</td>
+                <td>@student.department</td>
+                <td>@student.program</td>
+                <td>@student.credit_completed</td>
+                <td>
+                    <a href="/student/update/@student.id" class="btn btn-warning">Update</a>
+                    <a href="/student/delete/@student.id" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tr>
+    </tbody>
+</table>

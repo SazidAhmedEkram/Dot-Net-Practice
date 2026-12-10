@@ -1,0 +1,69 @@
+@model IEnumerable<EmployeeManagement.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<h1>Employee List</h1>
+
+@if (Model == null || !Model.Any())
+{
+    <p>No Record Found</p>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+        <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Salary</th>
+            <th>Experience</th>
+            <th>Joined At</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        
+        <tbody>
+        @foreach (var employee in Model)
+        {
+            <tr>
+                <td>@employee.EmpId</td>
+                <td>@employee.EmpName</td>
+                <td>@employee.Salary</td>
+                <td>@employee.ExperienceYears years</td>
+                <td>@employee.JoinedAt.ToString("dd MMM yyyy")</td>
+                
+                <td>
+                    @if (@employee.Salary >= 8000)
+                    {
+                        <span class="badge bg-success">
+                            High Earner
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            Standard
+                        </span>
+                    }
+                    
+                    @if (@employee.ExperienceYears > 5)
+                    {
+                        <span class="badge bg-primary">
+                            Senior
+                        </span>
+                    }
+                    
+                    @if (@employee.ExperienceYears < 2)
+                    {
+                        <span class="badge bg-secondary">
+                            Junior
+                        </span>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
